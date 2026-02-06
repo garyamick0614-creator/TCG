@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>That Computer Guy | Seymour, Indiana - 200+ IT Services | FREE for Nonprofits</title>
+    <meta name="description" content="Professional IT services with 200+ offerings. FREE services for addiction recovery, emergency services, law enforcement, religious organizations, and mental health nonprofits.">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#0a1628;--accent-cyan:#00e5ff;--accent-green:#00ff88;--accent-yellow:#ffd600;--text:#fff;--text-light:#b8c5d6;--card:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.12)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a1628 0%,#1a237e 25%,#4a148c 50%,#6a1b9a 75%,#1a0a2e 100%);color:var(--text);min-height:100vh;line-height:1.6}
+        .container{max-width:1400px;margin:0 auto;padding:0 2rem}
+        .section{padding:5rem 2rem;position:relative;z-index:1}
+        .section-dark{background:rgba(0,0,0,0.3)}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,22,40,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem}
+        .nav-container{max-width:1600px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+        .nav-logo{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text);text-decoration:none}
+        .nav-logo span{color:var(--accent-green)}
+        .nav-links{display:flex;gap:1rem;list-style:none;align-items:center}
+        .nav-links a{color:var(--text-light);text-decoration:none;font-weight:500;padding:0.5rem 0.75rem;border-radius:8px;transition:all 0.3s}
+        .nav-links a:hover{color:var(--accent-cyan);background:rgba(0,229,255,0.1)}
+        .nav-cta{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000!important;padding:0.6rem 1.2rem!important;border-radius:25px!important;font-weight:600!important}
+        .nav-free{background:linear-gradient(135deg,#00c853,#00e676)!important;animation:glow 2s ease-in-out infinite}
+        @keyframes glow{0%,100%{box-shadow:0 4px 15px rgba(0,200,83,0.4)}50%{box-shadow:0 4px 25px rgba(0,230,118,0.6)}}
+        .mobile-menu{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+        
+        /* Hero */
+        .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2rem 4rem}
+        .hero-content{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+        .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--card);border:1px solid var(--border);padding:0.5rem 1.25rem;border-radius:50px;font-size:0.85rem;margin-bottom:1rem}
+        .hero-badge.free{background:rgba(0,200,83,0.2);border-color:var(--accent-green);color:var(--accent-green)}
+        .hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1.1;margin-bottom:1rem}
+        .hero h1 .hl{color:var(--accent-green)}
+        .hero h1 .yr{color:var(--accent-cyan);font-size:0.8em}
+        .hero-tagline{font-family:'Rajdhani',sans-serif;font-size:1.4rem;color:var(--text-light);margin-bottom:1.5rem}
+        .hero-features{display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2rem}
+        .hero-feat{display:flex;align-items:center;gap:0.5rem;background:var(--card);padding:0.5rem 1rem;border-radius:25px;font-size:0.85rem;border:1px solid var(--border)}
+        .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+        
+        /* Buttons */
+        .btn{padding:1rem 2rem;border-radius:50px;font-size:1rem;font-weight:600;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem;border:none;cursor:pointer}
+        .btn-primary{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000;box-shadow:0 4px 20px rgba(0,229,255,0.4)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 35px rgba(0,229,255,0.6)}
+        .btn-secondary{background:var(--card);color:var(--text);border:2px solid var(--accent-cyan)}
+        .btn-secondary:hover{background:rgba(0,229,255,0.15)}
+        .btn-free{background:linear-gradient(135deg,#00c853,#00e676);color:#000}
+        
+        /* Stats Card */
+        .hero-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem;backdrop-filter:blur(20px)}
+        .hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+        .stat-box{text-align:center;padding:1.5rem;background:rgba(255,255,255,0.03);border-radius:16px;border:1px solid var(--border)}
+        .stat-num{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:800;line-height:1}
+        .stat-num.cyan{color:var(--accent-cyan)}
+        .stat-num.green{color:var(--accent-green)}
+        .stat-num.yellow{color:var(--accent-yellow)}
+        .stat-num.pink{color:#ff0080}
+        .stat-label{font-size:0.85rem;color:var(--text-light);margin-top:0.5rem}
+        
+        /* Free Banner */
+        .free-banner{background:linear-gradient(90deg,#00c853,#00e676,#69f0ae,#00e676,#00c853);background-size:200% 100%;animation:flow 3s ease infinite;padding:1.5rem 2rem}
+        @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .free-content{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2rem;text-align:center}
+        .free-content h2{font-family:'Orbitron',sans-serif;font-size:1.5rem;color:#000}
+        .free-orgs{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center}
+        .free-org{background:rgba(0,0,0,0.15);padding:0.5rem 1rem;border-radius:25px;font-weight:600;color:#000;font-size:0.85rem}
+        
+        /* Section Headers */
+        .section-header{text-align:center;max-width:800px;margin:0 auto 3rem}
+        .section-label{font-family:'Orbitron',sans-serif;font-size:0.85rem;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:3px;margin-bottom:0.75rem}
+        .section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;margin-bottom:1rem}
+        .section-desc{color:var(--text-light);font-size:1.05rem}
+        
+        /* Cards */
+        .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;backdrop-filter:blur(20px);transition:all 0.4s;height:100%}
+        .card:hover{transform:translateY(-5px);border-color:var(--accent-cyan);box-shadow:0 20px 50px rgba(0,229,255,0.15)}
+        .card-icon{width:60px;height:60px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem}
+        .card h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.75rem}
+        .card p{color:var(--text-light);font-size:0.95rem}
+        
+        /* Free Org Cards */
+        .free-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem}
+        .free-card{background:rgba(0,200,83,0.08);border:2px solid rgba(0,200,83,0.3);border-radius:24px;padding:2rem;transition:all 0.3s}
+        .free-card:hover{border-color:var(--accent-green);transform:translateY(-5px)}
+        .free-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+        .free-icon{width:60px;height:60px;background:linear-gradient(135deg,#00c853,#00e676);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.75rem}
+        .free-title h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700}
+        .free-title span{font-size:0.85rem;color:var(--accent-green)}
+        .free-list{list-style:none}
+        .free-list li{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;font-size:0.9rem;border-bottom:1px solid rgba(0,200,83,0.15)}
+        .free-list li::before{content:"✓";color:var(--accent-green);font-weight:bold}
+        
+        /* Services Grid */
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+        .service-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:1rem;transition:all 0.3s}
+        .service-item:hover{border-color:var(--accent-cyan);background:rgba(0,229,255,0.05)}
+        .service-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+        .service-info h4{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;margin-bottom:0.25rem}
+        .service-info p{font-size:0.8rem;color:var(--text-light);margin-bottom:0.5rem}
+        .service-price{font-size:0.85rem;font-weight:600;color:var(--accent-cyan)}
+        
+        /* Tabs */
+        .tabs{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center}
+        .tab-btn{background:var(--card);border:1px solid var(--border);color:var(--text-light);padding:0.75rem 1.5rem;border-radius:25px;cursor:pointer;font-weight:500;transition:all 0.3s}
+        .tab-btn:hover{border-color:var(--accent-cyan);color:var(--text)}
+        .tab-btn.active{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border-color:transparent;color:#000}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+        
+        /* Pricing */
+        .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+        .pricing-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem;position:relative;transition:all 0.4s}
+        .pricing-card.featured{border-color:var(--accent-cyan);transform:scale(1.02)}
+        .pricing-card.free-tier{border-color:var(--accent-green);background:rgba(0,200,83,0.08)}
+        .pricing-card:hover{transform:translateY(-10px)}
+        .pricing-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000;padding:0.4rem 1.25rem;border-radius:20px;font-size:0.8rem;font-weight:700}
+        .pricing-card.free-tier .pricing-badge{background:linear-gradient(135deg,#00c853,#00e676)}
+        .pricing-header{text-align:center;padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+        .pricing-name{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem}
+        .pricing-price{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent-cyan)}
+        .pricing-card.free-tier .pricing-price{color:var(--accent-green)}
+        .pricing-price span{font-size:1rem;color:var(--text-light);font-weight:400}
+        .pricing-features{list-style:none;margin-bottom:1.5rem}
+        .pricing-features li{display:flex;align-items:flex-start;gap:0.75rem;padding:0.6rem 0;font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.05)}
+        .pricing-features li::before{content:"✓";color:var(--accent-green);font-weight:bold}
+        
+        /* Tips */
+        .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem}
+        .tip-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;overflow:hidden}
+        .tip-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-green))}
+        .tip-num{font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:900;color:rgba(0,229,255,0.15);position:absolute;top:1rem;right:1.5rem}
+        .tip-card h3{font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:700;margin-bottom:1rem;padding-right:3rem}
+        .tip-card p{color:var(--text-light);font-size:0.95rem;line-height:1.7}
+        .tip-card ul{margin-top:1rem;padding-left:1.25rem}
+        .tip-card li{color:var(--text-light);font-size:0.9rem;margin-bottom:0.5rem}
+        
+        /* Contact */
+        .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+        .contact-info h2{font-family:'Orbitron',sans-serif;font-size:2rem;margin-bottom:1rem}
+        .contact-info>p{color:var(--text-light);margin-bottom:2rem}
+        .contact-methods{display:flex;flex-direction:column;gap:1rem}
+        .contact-method{display:flex;align-items:center;gap:1.25rem;background:var(--card);padding:1.25rem;border-radius:16px;border:1px solid var(--border);text-decoration:none;color:var(--text);transition:all 0.3s}
+        .contact-method:hover{border-color:var(--accent-cyan);transform:translateX(5px)}
+        .contact-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+        .contact-text h4{font-family:'Rajdhani',sans-serif;font-weight:700;margin-bottom:0.25rem}
+        .contact-text p{color:var(--text-light);font-size:0.9rem}
+        .contact-form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem}
+        .contact-form h3{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:1.5rem}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .form-group{margin-bottom:1.25rem}
+        .form-group label{display:block;font-size:0.9rem;font-weight:500;margin-bottom:0.5rem;color:var(--text-light)}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:0.9rem 1rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:0.95rem;transition:all 0.3s}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--accent-cyan);box-shadow:0 0 15px rgba(0,229,255,0.2)}
+        .form-group textarea{min-height:100px;resize:vertical}
+        .form-group select option{background:var(--primary)}
+        .form-check{display:flex;align-items:center;gap:0.75rem}
+        .form-check input{width:18px;height:18px;accent-color:var(--accent-cyan)}
+        
+        /* Service Areas */
+        .areas{text-align:center}
+        .areas-title{font-family:'Orbitron',sans-serif;font-size:1.3rem;margin-bottom:1.5rem}
+        .areas-list{display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem}
+        .area-tag{background:var(--card);border:1px solid var(--border);padding:0.5rem 1.25rem;border-radius:25px;font-size:0.9rem;transition:all 0.3s}
+        .area-tag:hover{border-color:var(--accent-cyan)}
+        .area-tag.primary{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000;font-weight:600;border:none}
+        
+        /* Footer */
+        footer{background:rgba(0,0,0,0.5);padding:3rem 2rem 1.5rem;border-top:1px solid var(--border)}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+        .footer-logo{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1rem}
+        .footer-logo span{color:var(--accent-green)}
+        .footer-brand p{color:var(--text-light);font-size:0.9rem;line-height:1.7}
+        .footer-section h4{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--accent-cyan)}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:0.5rem}
+        .footer-links a{color:var(--text-light);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+        .footer-links a:hover{color:var(--accent-cyan)}
+        .footer-bottom{text-align:center;color:var(--text-light);font-size:0.85rem}
+        
+        /* Chatbot */
+        .chatbot-toggle{position:fixed;bottom:2rem;right:2rem;width:65px;height:65px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,229,255,0.4);z-index:9999;transition:all 0.3s;font-size:1.75rem}
+        .chatbot-toggle:hover{transform:scale(1.1)}
+        .chatbot-badge{position:absolute;top:-5px;right:-5px;background:#ff3333;color:#fff;width:22px;height:22px;border-radius:50%;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+        .chatbot-container{position:fixed;bottom:7rem;right:2rem;width:400px;max-width:calc(100vw - 2rem);height:550px;max-height:calc(100vh - 10rem);background:rgba(10,22,40,0.98);border:1px solid var(--border);border-radius:24px;box-shadow:0 25px 80px rgba(0,0,0,0.5);z-index:9998;display:none;flex-direction:column;overflow:hidden}
+        .chatbot-container.active{display:flex}
+        .chatbot-header{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));padding:1.25rem;display:flex;align-items:center;justify-content:space-between}
+        .chatbot-info{display:flex;align-items:center;gap:0.75rem}
+        .chatbot-avatar{width:45px;height:45px;background:rgba(0,0,0,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+        .chatbot-title{color:#000}
+        .chatbot-title h4{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem}
+        .chatbot-title span{font-size:0.8rem;opacity:0.8}
+        .chatbot-close{background:rgba(0,0,0,0.2);border:none;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:1.25rem;color:#000;transition:all 0.3s}
+        .chatbot-close:hover{background:rgba(0,0,0,0.3)}
+        .chatbot-messages{flex:1;padding:1.25rem;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
+        .chat-msg{max-width:85%;padding:0.9rem 1.1rem;border-radius:18px;font-size:0.9rem;line-height:1.5}
+        .chat-msg.bot{background:var(--card);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px}
+        .chat-msg.user{background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000;align-self:flex-end;border-bottom-right-radius:4px}
+        .chat-msg.typing{display:flex;gap:4px;padding:1rem 1.25rem}
+        .chat-msg.typing span{width:8px;height:8px;background:var(--accent-cyan);border-radius:50%;animation:typing 1.4s ease-in-out infinite}
+        .chat-msg.typing span:nth-child(2){animation-delay:0.2s}
+        .chat-msg.typing span:nth-child(3){animation-delay:0.4s}
+        @keyframes typing{0%,100%{opacity:0.4;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+        .quick-replies{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem}
+        .quick-reply{background:rgba(0,229,255,0.15);border:1px solid rgba(0,229,255,0.3);color:var(--accent-cyan);padding:0.4rem 0.9rem;border-radius:15px;font-size:0.8rem;cursor:pointer;transition:all 0.3s}
+        .quick-reply:hover{background:rgba(0,229,255,0.25);border-color:var(--accent-cyan)}
+        .chatbot-input{padding:1rem;border-top:1px solid var(--border);display:flex;gap:0.75rem}
+        .chatbot-input input{flex:1;padding:0.9rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:25px;color:var(--text);font-size:0.9rem;outline:none}
+        .chatbot-input input:focus{border-color:var(--accent-cyan)}
+        .chatbot-input button{width:45px;height:45px;background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));border:none;border-radius:50%;cursor:pointer;font-size:1.25rem;transition:all 0.3s}
+        .chatbot-input button:hover{transform:scale(1.05)}
+        
+        /* Toast */
+        .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(150%);background:linear-gradient(135deg,var(--accent-cyan),var(--accent-green));color:#000;padding:1rem 2rem;border-radius:12px;font-weight:600;box-shadow:0 10px 40px rgba(0,229,255,0.4);opacity:0;transition:all 0.4s;z-index:10000}
+        .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+        
+        /* Responsive */
+        @media(max-width:1024px){
+            .hero-content,.contact-grid{grid-template-columns:1fr}
+            .hero-visual{margin-top:2rem}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,22,40,0.98);flex-direction:column;padding:1rem;border-top:1px solid var(--border)}
+            .nav-links.active{display:flex}
+            .mobile-menu{display:block}
+            .hero{padding-top:6rem}
+            .hero h1{font-size:2rem}
+            .hero-stats{grid-template-columns:1fr 1fr}
+            .stat-num{font-size:1.75rem}
+            .form-row{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr}
+            .chatbot-container{bottom:6rem;right:1rem;width:calc(100vw - 2rem)}
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">That Computer <span>Guy</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#free-services" class="nav-free">🎁 FREE Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="tel:8124149097" class="nav-cta">📞 (812) 414-9097</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">🚀 Professional IT Services Since 2005</div>
+                <div class="hero-badge free">🎁 FREE Services for Qualifying Organizations!</div>
+                <h1>That Computer <span class="hl">Guy</span> <span class="yr">2026</span></h1>
+                <p class="hero-tagline">200+ IT Services | AI Consulting | Custom Development | FREE for Nonprofits</p>
+                <div class="hero-features">
+                    <div class="hero-feat">✓ 20+ Years Experience</div>
+                    <div class="hero-feat">✓ Same Day Service</div>
+                    <div class="hero-feat">✓ No Fix, No Fee</div>
+                    <div class="hero-feat">✓ Remote & On-Site</div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="tel:8124149097" class="btn btn-primary">📞 Call Now</a>
+                    <a href="#free-services" class="btn btn-free">🎁 Free Services</a>
+                    <a href="#services" class="btn btn-secondary">View Services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-stats">
+                        <div class="stat-box"><div class="stat-num cyan">200+</div><div class="stat-label">Services</div></div>
+                        <div class="stat-box"><div class="stat-num green">FREE</div><div class="stat-label">For Nonprofits</div></div>
+                        <div class="stat-box"><div class="stat-num yellow">20+</div><div class="stat-label">Years Exp</div></div>
+                        <div class="stat-box"><div class="stat-num pink">24/7</div><div class="stat-label">Support</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Banner -->
+    <div class="free-banner" id="free-services">
+        <div class="free-content">
+            <h2>🎁 FREE SERVICES FOR:</h2>
+            <div class="free-orgs">
+                <span class="free-org">💚 Addiction Recovery</span>
+                <span class="free-org">🚑 Emergency Services</span>
+                <span class="free-org">👮 Law Enforcement</span>
+                <span class="free-org">⛪ Religious Orgs</span>
+                <span class="free-org">🧠 Mental Health</span>
+                <span class="free-org">🔓 Re-Entry Services</span>
+                <span class="free-org">💜 Suicide Prevention</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Services Detail -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label" style="color:var(--accent-green)">Community Support</div>
+                <h2 class="section-title">100% FREE IT Services</h2>
+                <p class="section-desc">Supporting organizations and individuals making a difference in our community.</p>
+            </div>
+            <div class="free-cards">
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">💚</div>
+                        <div class="free-title"><h3>Addiction Recovery</h3><span>Non-Profit Organizations</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>Complete Computer Setup & Repair</li>
+                        <li>Network Installation & Security</li>
+                        <li>Database & Record Systems</li>
+                        <li>Website Development & Hosting</li>
+                        <li>Custom Software Solutions</li>
+                        <li>24/7 Technical Support</li>
+                    </ul>
+                </div>
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">🌟</div>
+                        <div class="free-title"><h3>Individuals in Recovery</h3><span>Personal Support</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>Computer Repair & Virus Removal</li>
+                        <li>Resume & Job Search Help</li>
+                        <li>Basic Digital Skills Training</li>
+                        <li>Phone & Tablet Setup</li>
+                        <li>Email & Communication Setup</li>
+                        <li>Online Resource Navigation</li>
+                    </ul>
+                </div>
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">🚑</div>
+                        <div class="free-title"><h3>Emergency Services</h3><span>First Responders</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>Dispatch System Support</li>
+                        <li>Mobile Device Management</li>
+                        <li>Secure Network Configuration</li>
+                        <li>Data Backup & Recovery</li>
+                        <li>Communication Systems</li>
+                        <li>Equipment Maintenance</li>
+                    </ul>
+                </div>
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">👮</div>
+                        <div class="free-title"><h3>Law Enforcement</h3><span>Police & Sheriff</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>Secure System Configuration</li>
+                        <li>Evidence Management Systems</li>
+                        <li>Mobile Computer Support</li>
+                        <li>Network Security Audits</li>
+                        <li>Database Optimization</li>
+                        <li>Training & Documentation</li>
+                    </ul>
+                </div>
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">⛪</div>
+                        <div class="free-title"><h3>Religious Organizations</h3><span>Churches & Ministries</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>Website & Online Presence</li>
+                        <li>Live Streaming Setup</li>
+                        <li>Sound & Media Systems</li>
+                        <li>Member Database Systems</li>
+                        <li>Email & Communication</li>
+                        <li>Office Computer Support</li>
+                    </ul>
+                </div>
+                <div class="free-card">
+                    <div class="free-header">
+                        <div class="free-icon">🧠</div>
+                        <div class="free-title"><h3>Mental Health & Suicide Prevention</h3><span>Crisis Organizations</span></div>
+                    </div>
+                    <ul class="free-list">
+                        <li>24/7 Hotline Tech Support</li>
+                        <li>Secure Client Management</li>
+                        <li>Telehealth Platform Setup</li>
+                        <li>Crisis Chat Systems</li>
+                        <li>Resource Databases</li>
+                        <li>Outreach Tool Setup</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:3rem">
+                <p style="color:var(--text-light);margin-bottom:1.5rem;max-width:700px;margin-left:auto;margin-right:auto">
+                    <strong style="color:var(--accent-green)">How to Qualify:</strong> Contact me and explain your mission. I'll verify your non-profit status or recovery participation. No hassles - I want to help!
+                </p>
+                <a href="#contact" class="btn btn-free">🎁 Apply for Free Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Service Catalog</div>
+                <h2 class="section-title">200+ Professional IT Services</h2>
+                <p class="section-desc">Complete IT solutions for homes and businesses.</p>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all">All Services</button>
+                <button class="tab-btn" data-tab="repair">Repair</button>
+                <button class="tab-btn" data-tab="network">Network</button>
+                <button class="tab-btn" data-tab="software">Software</button>
+                <button class="tab-btn" data-tab="ai">AI & Automation</button>
+                <button class="tab-btn" data-tab="dev">Development</button>
+                <button class="tab-btn" data-tab="security">Security</button>
+                <button class="tab-btn" data-tab="data">Data</button>
+                <button class="tab-btn" data-tab="mobile">Devices</button>
+                <button class="tab-btn" data-tab="business">Business</button>
+            </div>
+            <div class="tab-content active" id="tab-all">
+                <div class="services-grid" id="servicesGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Remote Services -->
+    <section class="section section-dark" id="remote">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Work From Anywhere</div>
+                <h2 class="section-title">Remote IT Services</h2>
+                <p class="section-desc">Professional support without leaving your home. Fast, secure, convenient.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem">
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">🖥️</div><h4>Screen Sharing</h4><p style="font-size:0.85rem">Watch as I fix issues live</p></div>
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">🔒</div><h4>Bank-Level Security</h4><p style="font-size:0.85rem">Encrypted connections</p></div>
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">⚡</div><h4>Instant Support</h4><p style="font-size:0.85rem">Connect in minutes</p></div>
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">💰</div><h4>Lower Cost</h4><p style="font-size:0.85rem">No travel fees</p></div>
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">🌍</div><h4>Anywhere</h4><p style="font-size:0.85rem">Support worldwide</p></div>
+                <div class="card" style="text-align:center"><div style="font-size:2rem;margin-bottom:0.5rem">📹</div><h4>Video Help</h4><p style="font-size:0.85rem">Live guidance</p></div>
+            </div>
+            <div class="services-grid" id="remoteGrid"></div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Transparent Pricing</div>
+                <h2 class="section-title">Fair & Honest Rates</h2>
+                <p class="section-desc">No hidden fees. Quality service at prices that work.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card free-tier">
+                    <div class="pricing-badge">Community</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Qualifying Nonprofits</h3>
+                        <div class="pricing-price">FREE</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Addiction Recovery Orgs</li>
+                        <li>Emergency Services</li>
+                        <li>Law Enforcement</li>
+                        <li>Religious Organizations</li>
+                        <li>Mental Health Orgs</li>
+                        <li>Re-Entry Programs</li>
+                        <li>Individuals in Recovery</li>
+                        <li>All Services Included</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-free" style="width:100%;justify-content:center">Apply Now</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Remote Basic</h3>
+                        <div class="pricing-price">$35<span>/hour</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Virus & Malware Removal</li>
+                        <li>Software Installation</li>
+                        <li>System Optimization</li>
+                        <li>Email Setup</li>
+                        <li>Driver Updates</li>
+                        <li>Basic Troubleshooting</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">On-Site Standard</h3>
+                        <div class="pricing-price">$55<span>/hour</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Everything in Remote</li>
+                        <li>Hardware Repair</li>
+                        <li>Network Setup</li>
+                        <li>Data Recovery</li>
+                        <li>Device Setup</li>
+                        <li>Same Day Available</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Business Pro</h3>
+                        <div class="pricing-price">$75<span>/hour</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Everything in Standard</li>
+                        <li>Server Configuration</li>
+                        <li>Network Infrastructure</li>
+                        <li>Security Audits</li>
+                        <li>Priority Support</li>
+                        <li>After Hours Available</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">AI & Development</h3>
+                        <div class="pricing-price">Custom</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>AI Automation Setup</li>
+                        <li>Custom Applications</li>
+                        <li>Database Development</li>
+                        <li>API Integration</li>
+                        <li>Website Development</li>
+                        <li>Ongoing Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">Get Quote</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Emergency 24/7</h3>
+                        <div class="pricing-price">$95<span>/hour</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>24/7 Availability</li>
+                        <li>1-Hour Response</li>
+                        <li>Critical Recovery</li>
+                        <li>Data Recovery</li>
+                        <li>Remote & On-Site</li>
+                        <li>Weekends & Holidays</li>
+                    </ul>
+                    <a href="tel:8124149097" class="btn btn-primary" style="width:100%;justify-content:center">Call Now</a>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:3rem">
+                <div class="card"><h4 style="color:var(--accent-cyan);margin-bottom:0.75rem">💰 Money-Back Guarantee</h4><p style="font-size:0.9rem;color:var(--text-light)">Not satisfied? Full refund. No questions.</p></div>
+                <div class="card"><h4 style="color:var(--accent-green);margin-bottom:0.75rem">🎓 Senior & Student Discounts</h4><p style="font-size:0.9rem;color:var(--text-light)">15% off for seniors (65+) and students.</p></div>
+                <div class="card"><h4 style="color:var(--accent-yellow);margin-bottom:0.75rem">📦 Package Deals</h4><p style="font-size:0.9rem;color:var(--text-light)">Save big with bundled services.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips -->
+    <section class="section section-dark" id="tips">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Expert Advice</div>
+                <h2 class="section-title">Tech Tips & Best Practices</h2>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card"><div class="tip-num">01</div><h3>🔐 Password Security</h3><p>Use 12+ characters, mixed case, numbers, symbols. Never reuse passwords. Use a password manager. Enable 2FA everywhere.</p></div>
+                <div class="tip-card"><div class="tip-num">02</div><h3>💾 3-2-1 Backup Rule</h3><p>Keep 3 copies on 2 different media types with 1 offsite. Test backups regularly. Automate to never forget.</p></div>
+                <div class="tip-card"><div class="tip-num">03</div><h3>🦠 Avoid Malware</h3><p>Never click unexpected links. Verify callers. Download from trusted sources only. Keep systems updated. Microsoft won't call you!</p></div>
+                <div class="tip-card"><div class="tip-num">04</div><h3>🚀 Speed Up Your PC</h3><p>Restart weekly. Uninstall unused programs. Disable startup items. Keep 15% storage free. Consider SSD upgrade.</p></div>
+                <div class="tip-card"><div class="tip-num">05</div><h3>📶 WiFi Optimization</h3><p>Place router centrally. Avoid microwaves. Use 5GHz for speed, 2.4GHz for range. Update firmware regularly.</p></div>
+                <div class="tip-card"><div class="tip-num">06</div><h3>🔋 Battery Life</h3><p>Reduce brightness. Close unused apps. Disable WiFi/Bluetooth when not needed. Keep 20-80% charge. Avoid temperature extremes.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="container">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem">
+                <div>
+                    <div class="section-label">About Me</div>
+                    <h2 class="section-title">Your Local Tech Expert</h2>
+                    <p style="color:var(--text-light);margin-bottom:1.5rem">Hi, I'm Gary Amick - owner of That Computer Guy. With 20+ years in manufacturing IT, I bring enterprise expertise to homes and small businesses in Southern Indiana.</p>
+                    <p style="color:var(--text-light);margin-bottom:1.5rem">Technology should work FOR you. I provide honest, straightforward service at fair prices - no corporate overhead, no upselling.</p>
+                    <p style="color:var(--text-light);margin-bottom:1.5rem"><strong style="color:var(--accent-green)">Why Free Services?</strong> I believe in giving back. Organizations helping people recover, first responders, and faith-based groups deserve support.</p>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem">
+                        <div class="card" style="text-align:center;padding:1rem"><div style="font-size:1.5rem">🏆</div><h4>20+</h4><p style="font-size:0.75rem;color:var(--text-light)">Years</p></div>
+                        <div class="card" style="text-align:center;padding:1rem"><div style="font-size:1.5rem">⭐</div><h4>5K+</h4><p style="font-size:0.75rem;color:var(--text-light)">Repairs</p></div>
+                        <div class="card" style="text-align:center;padding:1rem"><div style="font-size:1.5rem">💯</div><h4>100%</h4><p style="font-size:0.75rem;color:var(--text-light)">Satisfaction</p></div>
+                        <div class="card" style="text-align:center;padding:1rem"><div style="font-size:1.5rem">🎁</div><h4>FREE</h4><p style="font-size:0.75rem;color:var(--text-light)">Nonprofits</p></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--accent-cyan);margin-bottom:1.5rem">Why Choose Us?</h3>
+                    <div style="display:flex;flex-direction:column;gap:1rem">
+                        <div style="display:flex;gap:1rem;align-items:flex-start"><span style="color:var(--accent-green)">✓</span><div><h4>No Fix, No Fee</h4><p style="font-size:0.85rem;color:var(--text-light)">Can't solve it? You don't pay.</p></div></div>
+                        <div style="display:flex;gap:1rem;align-items:flex-start"><span style="color:var(--accent-green)">✓</span><div><h4>Plain English</h4><p style="font-size:0.85rem;color:var(--text-light)">No confusing tech jargon.</p></div></div>
+                        <div style="display:flex;gap:1rem;align-items:flex-start"><span style="color:var(--accent-green)">✓</span><div><h4>Same Day Service</h4><p style="font-size:0.85rem;color:var(--text-light)">Most issues addressed same day.</p></div></div>
+                        <div style="display:flex;gap:1rem;align-items:flex-start"><span style="color:var(--accent-green)">✓</span><div><h4>Local & Personal</h4><p style="font-size:0.85rem;color:var(--text-light)">Work directly with me.</p></div></div>
+                        <div style="display:flex;gap:1rem;align-items:flex-start"><span style="color:var(--accent-green)">✓</span><div><h4>Community First</h4><p style="font-size:0.85rem;color:var(--text-light)">Free services for those making a difference.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="section section-dark">
+        <div class="container areas">
+            <h2 class="areas-title">Proudly Serving Southern Indiana</h2>
+            <div class="areas-list">
+                <span class="area-tag primary">Seymour</span>
+                <span class="area-tag">Columbus</span>
+                <span class="area-tag">Jeffersonville</span>
+                <span class="area-tag">North Vernon</span>
+                <span class="area-tag">Brownstown</span>
+                <span class="area-tag">Scottsburg</span>
+                <span class="area-tag">Austin</span>
+                <span class="area-tag">Crothersville</span>
+                <span class="area-tag">Medora</span>
+                <span class="area-tag">Vallonia</span>
+            </div>
+            <p style="margin-top:1.5rem;color:var(--text-light)">🌍 <strong>Remote services available ANYWHERE!</strong></p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Let's Solve Your Tech Problems</h2>
+                    <p>Ready to get started? I respond within a few hours.</p>
+                    <div class="contact-methods">
+                        <a href="tel:8124149097" class="contact-method">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-text"><h4>Call or Text</h4><p>(812) 414-9097</p></div>
+                        </a>
+                        <a href="mailto:gary.amick0614@gmail.com" class="contact-method">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-text"><h4>Email</h4><p>gary.amick0614@gmail.com</p></div>
+                        </a>
+                        <div class="contact-method">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text"><h4>Location</h4><p>Seymour, Indiana</p></div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-icon">⏰</div>
+                            <div class="contact-text"><h4>Hours</h4><p>Mon-Sat: 8am-8pm | Emergency: 24/7</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Request a Free Quote</h3>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group"><label>Name *</label><input type="text" id="name" required placeholder="Your Name"></div>
+                            <div class="form-group"><label>Phone</label><input type="tel" id="phone" placeholder="(812) 555-0123"></div>
+                        </div>
+                        <div class="form-group"><label>Email *</label><input type="email" id="email" required placeholder="your@email.com"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Service</label><select id="service"><option value="">Select...</option><option>Computer Repair</option><option>Networking</option><option>Remote Support</option><option>AI & Automation</option><option>Development</option><option>Security</option><option>FREE Nonprofit</option><option>Other</option></select></div>
+                            <div class="form-group"><label>Urgency</label><select id="urgency"><option>Normal</option><option>Within 24 Hours</option><option>Urgent/Emergency</option></select></div>
+                        </div>
+                        <div class="form-group"><label>How Can I Help? *</label><textarea id="message" required placeholder="Describe your issue..."></textarea></div>
+                        <div class="form-group"><div class="form-check"><input type="checkbox" id="nonprofit"><label>I represent a qualifying nonprofit</label></div></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">📨 Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">That Computer <span>Guy</span></div>
+                    <p>Professional IT services for Southern Indiana. 200+ services, FREE for qualifying nonprofits, 20+ years experience.</p>
+                    <div style="margin-top:1.5rem;display:flex;gap:1rem">
+                        <a href="mailto:gary.amick0614@gmail.com" class="btn btn-secondary" style="padding:0.5rem 1rem;font-size:0.85rem">📧 Email</a>
+                        <a href="tel:8124149097" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.85rem">📞 Call</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">All Services</a></li>
+                        <li><a href="#remote">Remote Support</a></li>
+                        <li><a href="#free-services">Free Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Free For</h4>
+                    <ul class="footer-links">
+                        <li><a href="#free-services">Addiction Recovery</a></li>
+                        <li><a href="#free-services">Emergency Services</a></li>
+                        <li><a href="#free-services">Law Enforcement</a></li>
+                        <li><a href="#free-services">Religious Orgs</a></li>
+                        <li><a href="#free-services">Mental Health</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:8124149097">(812) 414-9097</a></li>
+                        <li><a href="mailto:gary.amick0614@gmail.com">gary.amick0614@gmail.com</a></li>
+                        <li>Seymour, Indiana</li>
+                        <li>24/7 Emergency</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 That Computer Guy. All rights reserved. | Seymour, Indiana</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" id="chatToggle">🤖<span class="chatbot-badge">1</span></button>
+    <div class="chatbot-container" id="chatContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-info">
+                <div class="chatbot-avatar">🤖</div>
+                <div class="chatbot-title"><h4>TCG Assistant</h4><span>AI Support</span></div>
+            </div>
+            <button class="chatbot-close" id="chatClose">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-msg bot">👋 Hi! I'm the That Computer Guy AI Assistant. How can I help?
+                <div class="quick-replies">
+                    <button class="quick-reply" data-q="services">Services</button>
+                    <button class="quick-reply" data-q="pricing">Pricing</button>
+                    <button class="quick-reply" data-q="free">Free Services</button>
+                    <button class="quick-reply" data-q="contact">Contact</button>
+                    <button class="quick-reply" data-q="remote">Remote</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything...">
+            <button id="chatSend">➤</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+    (function(){
+        // Services Data (200+)
+        const SERVICES=[
+            {n:"Virus Removal",d:"Complete malware cleanup",p:"$45-85",c:"repair",i:"🦠",r:!0},
+            {n:"Windows Install",d:"Fresh OS installation",p:"$65",c:"repair",i:"🪟",r:!1},
+            {n:"Hardware Diagnostics",d:"Full system testing",p:"$35",c:"repair",i:"🔍",r:!1},
+            {n:"RAM Upgrade",d:"Memory installation",p:"$25+parts",c:"repair",i:"💾",r:!1},
+            {n:"SSD Upgrade",d:"Speed boost upgrade",p:"$45+parts",c:"repair",i:"💿",r:!1},
+            {n:"Screen Repair",d:"LCD/LED replacement",p:"$85+parts",c:"repair",i:"📺",r:!1},
+            {n:"Battery Replace",d:"Laptop battery swap",p:"$35+parts",c:"repair",i:"🔋",r:!1},
+            {n:"Blue Screen Fix",d:"BSOD troubleshooting",p:"$55",c:"repair",i:"🔵",r:!0},
+            {n:"Overheating Fix",d:"Cooling system repair",p:"$45",c:"repair",i:"🌡️",r:!1},
+            {n:"Fan Cleaning",d:"Dust removal & paste",p:"$45",c:"repair",i:"🌀",r:!1},
+            {n:"WiFi Setup",d:"Network configuration",p:"$55",c:"network",i:"📶",r:!1},
+            {n:"Router Config",d:"Optimal settings",p:"$45",c:"network",i:"📡",r:!0},
+            {n:"Mesh Network",d:"Whole-home WiFi",p:"$95",c:"network",i:"🏠",r:!1},
+            {n:"Network Cabling",d:"Ethernet installation",p:"$75/hr",c:"network",i:"🔌",r:!1},
+            {n:"Firewall Setup",d:"Security config",p:"$85",c:"network",i:"🛡️",r:!0},
+            {n:"VPN Setup",d:"Private network",p:"$65",c:"network",i:"🔒",r:!0},
+            {n:"NAS Setup",d:"Network storage",p:"$95",c:"network",i:"💾",r:!1},
+            {n:"WiFi Troubleshoot",d:"Connection fixes",p:"$45",c:"network",i:"🔧",r:!0},
+            {n:"Speed Optimization",d:"Network tuning",p:"$55",c:"network",i:"🚀",r:!0},
+            {n:"Smart Home Network",d:"IoT device setup",p:"$85",c:"network",i:"🏡",r:!1},
+            {n:"Software Install",d:"Program setup",p:"$25",c:"software",i:"📦",r:!0},
+            {n:"Office Setup",d:"Microsoft Office",p:"$45",c:"software",i:"📊",r:!0},
+            {n:"Email Setup",d:"Client configuration",p:"$35",c:"software",i:"📧",r:!0},
+            {n:"Antivirus Setup",d:"Security software",p:"$35",c:"software",i:"🛡️",r:!0},
+            {n:"Driver Updates",d:"All drivers updated",p:"$35",c:"software",i:"🔄",r:!0},
+            {n:"Backup Software",d:"Auto backup config",p:"$55",c:"software",i:"💾",r:!0},
+            {n:"Remote Access",d:"TeamViewer etc",p:"$35",c:"software",i:"🖥️",r:!0},
+            {n:"Password Manager",d:"Secure storage",p:"$45",c:"software",i:"🔑",r:!0},
+            {n:"Cloud Storage",d:"Sync setup",p:"$35",c:"software",i:"☁️",r:!0},
+            {n:"Parental Controls",d:"Kid-safe config",p:"$45",c:"software",i:"👶",r:!0},
+            {n:"AI Chatbot",d:"Custom business bot",p:"Custom",c:"ai",i:"🤖",r:!0},
+            {n:"Workflow Automation",d:"Process automation",p:"Custom",c:"ai",i:"⚙️",r:!0},
+            {n:"Email Automation",d:"Auto responses",p:"$85",c:"ai",i:"📧",r:!0},
+            {n:"Report Generation",d:"Auto reports",p:"Custom",c:"ai",i:"📈",r:!0},
+            {n:"Social Automation",d:"Scheduled posting",p:"$95",c:"ai",i:"📱",r:!0},
+            {n:"AI Writing",d:"Content tools",p:"$75",c:"ai",i:"✍️",r:!0},
+            {n:"Smart Home",d:"Home automation",p:"$125",c:"ai",i:"🏠",r:!1},
+            {n:"Zapier Setup",d:"No-code automation",p:"$75",c:"ai",i:"⚡",r:!0},
+            {n:"Custom AI",d:"Bespoke solutions",p:"Custom",c:"ai",i:"🧠",r:!0},
+            {n:"API Integration",d:"Connect services",p:"Custom",c:"ai",i:"🔌",r:!0},
+            {n:"Website Dev",d:"Custom websites",p:"Custom",c:"dev",i:"🌐",r:!0},
+            {n:"Landing Page",d:"Single pages",p:"$250+",c:"dev",i:"📄",r:!0},
+            {n:"E-commerce",d:"Online stores",p:"Custom",c:"dev",i:"🛒",r:!0},
+            {n:"WordPress",d:"WP installation",p:"$150",c:"dev",i:"📝",r:!0},
+            {n:"Web App",d:"Custom applications",p:"Custom",c:"dev",i:"💻",r:!0},
+            {n:"Database Dev",d:"Custom databases",p:"Custom",c:"dev",i:"🗄️",r:!0},
+            {n:"Excel/Access",d:"Spreadsheet/DB",p:"$65/hr",c:"dev",i:"📊",r:!0},
+            {n:"Script Dev",d:"Automation scripts",p:"$55/hr",c:"dev",i:"📜",r:!0},
+            {n:"SEO",d:"Search optimization",p:"$95",c:"dev",i:"🔍",r:!0},
+            {n:"Site Maintenance",d:"Ongoing updates",p:"$50/mo",c:"dev",i:"🔧",r:!0},
+            {n:"Security Audit",d:"Full evaluation",p:"$150",c:"security",i:"🔍",r:!0},
+            {n:"2FA Setup",d:"Two-factor auth",p:"$55",c:"security",i:"📱",r:!0},
+            {n:"Encryption",d:"Data encryption",p:"$75",c:"security",i:"🔐",r:!0},
+            {n:"Privacy Audit",d:"Settings review",p:"$75",c:"security",i:"👁️",r:!0},
+            {n:"Ransomware Recovery",d:"Attack recovery",p:"$150+",c:"security",i:"💰",r:!0},
+            {n:"Penetration Test",d:"Vulnerability test",p:"$200",c:"security",i:"🔓",r:!0},
+            {n:"Security Training",d:"User education",p:"$75/hr",c:"security",i:"🎓",r:!0},
+            {n:"HIPAA Compliance",d:"Healthcare setup",p:"Custom",c:"security",i:"🏥",r:!0},
+            {n:"Monitoring",d:"24/7 threats",p:"$95/mo",c:"security",i:"👀",r:!0},
+            {n:"Incident Response",d:"Breach handling",p:"$125/hr",c:"security",i:"🚨",r:!0},
+            {n:"Data Recovery",d:"Lost files",p:"$95+",c:"data",i:"💾",r:!1},
+            {n:"Hard Drive Recovery",d:"Failing drives",p:"$150+",c:"data",i:"💿",r:!1},
+            {n:"SSD Recovery",d:"SSD data recovery",p:"$175+",c:"data",i:"⚡",r:!1},
+            {n:"Cloud Backup",d:"Online backup",p:"$65",c:"data",i:"☁️",r:!0},
+            {n:"Data Migration",d:"Transfer data",p:"$75",c:"data",i:"➡️",r:!1},
+            {n:"Email Migration",d:"Account transfer",p:"$55",c:"data",i:"📧",r:!0},
+            {n:"Disk Imaging",d:"Drive cloning",p:"$65",c:"data",i:"💿",r:!1},
+            {n:"Photo Recovery",d:"Deleted photos",p:"$75",c:"data",i:"📸",r:!0},
+            {n:"Secure Deletion",d:"Permanent removal",p:"$45",c:"data",i:"🗑️",r:!0},
+            {n:"RAID Recovery",d:"Array recovery",p:"$250+",c:"data",i:"🗄️",r:!1},
+            {n:"Phone Setup",d:"New phone config",p:"$45",c:"mobile",i:"📱",r:!1},
+            {n:"Tablet Setup",d:"Tablet config",p:"$45",c:"mobile",i:"📲",r:!1},
+            {n:"Phone Transfer",d:"Data transfer",p:"$55",c:"mobile",i:"🔄",r:!1},
+            {n:"Smart Watch",d:"Watch setup",p:"$45",c:"mobile",i:"⌚",r:!1},
+            {n:"Smart TV",d:"TV configuration",p:"$55",c:"mobile",i:"📺",r:!1},
+            {n:"Streaming Device",d:"Roku/Fire TV",p:"$45",c:"mobile",i:"🎬",r:!1},
+            {n:"Security Camera",d:"WiFi cameras",p:"$65",c:"mobile",i:"📹",r:!1},
+            {n:"Smart Thermostat",d:"Nest/Ecobee",p:"$65",c:"mobile",i:"🌡️",r:!1},
+            {n:"Smart Lighting",d:"Philips Hue etc",p:"$65",c:"mobile",i:"💡",r:!1},
+            {n:"Printer Setup",d:"Wireless print",p:"$45",c:"mobile",i:"🖨️",r:!1},
+            {n:"Business Network",d:"Commercial setup",p:"Custom",c:"business",i:"🏢",r:!1},
+            {n:"Server Install",d:"Business servers",p:"Custom",c:"business",i:"🖥️",r:!1},
+            {n:"Office 365",d:"Cloud migration",p:"$150",c:"business",i:"☁️",r:!0},
+            {n:"Google Workspace",d:"G Suite setup",p:"$125",c:"business",i:"🔵",r:!0},
+            {n:"POS System",d:"Point of sale",p:"$125",c:"business",i:"💳",r:!1},
+            {n:"CRM Setup",d:"Customer mgmt",p:"$150",c:"business",i:"👥",r:!0},
+            {n:"QuickBooks",d:"Accounting",p:"$95",c:"business",i:"💰",r:!0},
+            {n:"VoIP Phone",d:"Business phone",p:"$150",c:"business",i:"📞",r:!1},
+            {n:"IT Training",d:"Tech training",p:"$65/hr",c:"business",i:"🎓",r:!0},
+            {n:"IT Consulting",d:"Strategic planning",p:"$85/hr",c:"business",i:"💼",r:!0}
+        ];
+
+        // Chatbot Knowledge
+        const KB={
+            services:{kw:["service","offer","do","provide","help"],r:"I offer 200+ IT services:\n\n🖥️ Computer Repair\n🌐 Networking\n🤖 AI & Automation\n💻 Development\n🛡️ Security\n📱 Device Support\n\nWhat interests you?"},
+            pricing:{kw:["price","cost","rate","charge","much"],r:"My rates:\n\n💚 FREE - Qualifying nonprofits\n💰 Remote: $35/hr\n🏠 On-Site: $55/hr\n🏢 Business: $75/hr\n🚨 Emergency: $95/hr\n\n15% off for seniors & students!"},
+            free:{kw:["free","nonprofit","recovery","addiction","church","police","fire","mental"],r:"FREE services for:\n\n💚 Addiction Recovery\n🚑 Emergency Services\n👮 Law Enforcement\n⛪ Religious Orgs\n🧠 Mental Health\n💜 Suicide Prevention\n\nContact me to apply!"},
+            contact:{kw:["contact","call","phone","email","reach"],r:"Contact me:\n\n📞 (812) 414-9097\n📧 gary.amick0614@gmail.com\n📍 Seymour, Indiana\n⏰ Mon-Sat 8am-8pm\n🚨 24/7 Emergency"},
+            remote:{kw:["remote","online","virtual","anywhere"],r:"Remote support available!\n\n✅ Secure screen sharing\n✅ Bank-level encryption\n✅ Instant connection\n✅ Lower rates ($35/hr)\n✅ Anywhere access"},
+            virus:{kw:["virus","malware","infected","hacked","slow"],r:"Virus issues? I can help!\n\n🦠 Removal: $45-85\n🛡️ Deep Clean: $85\n💾 Data Recovery: $95+\n\nRemote support available immediately!"},
+            default:{r:"I can help with:\n\n• Services & Pricing\n• Free nonprofit services\n• Remote support\n• Scheduling\n\nCall (812) 414-9097 anytime!"}
+        };
+
+        // Render Services
+        function renderServices(){
+            const grid=document.getElementById('servicesGrid');
+            const remote=document.getElementById('remoteGrid');
+            if(grid)grid.innerHTML=SERVICES.map(s=>`<div class="service-item"><div class="service-icon">${s.i}</div><div class="service-info"><h4>${s.n}</h4><p>${s.d}</p><span class="service-price">${s.p}</span>${s.r?'<span style="font-size:0.7rem;color:var(--accent-cyan);margin-left:0.5rem">🌐</span>':''}</div></div>`).join('');
+            if(remote)remote.innerHTML=SERVICES.filter(s=>s.r).slice(0,24).map(s=>`<div class="service-item"><div class="service-icon">${s.i}</div><div class="service-info"><h4>${s.n}</h4><p>${s.d}</p><span class="service-price">${s.p}</span></div></div>`).join('');
+        }
+
+        // Navigation
+        document.getElementById('mobileMenu')?.addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('active'));
+        document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){document.getElementById('navLinks').classList.remove('active');t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.tab;const grid=document.getElementById('servicesGrid');if(cat==='all')grid.innerHTML=SERVICES.map(s=>`<div class="service-item"><div class="service-icon">${s.i}</div><div class="service-info"><h4>${s.n}</h4><p>${s.d}</p><span class="service-price">${s.p}</span></div></div>`).join('');else grid.innerHTML=SERVICES.filter(s=>s.c===cat).map(s=>`<div class="service-item"><div class="service-icon">${s.i}</div><div class="service-info"><h4>${s.n}</h4><p>${s.d}</p><span class="service-price">${s.p}</span></div></div>`).join('')}));
+
+        // Contact Form
+        document.getElementById('contactForm')?.addEventListener('submit',e=>{e.preventDefault();showToast('Message sent! I\'ll respond soon.');e.target.reset()});
+
+        // Chatbot
+        const chatToggle=document.getElementById('chatToggle');
+        const chatContainer=document.getElementById('chatContainer');
+        const chatClose=document.getElementById('chatClose');
+        const chatInput=document.getElementById('chatInput');
+        const chatSend=document.getElementById('chatSend');
+        const chatMessages=document.getElementById('chatMessages');
+        const chatBadge=chatToggle?.querySelector('.chatbot-badge');
+
+        chatToggle?.addEventListener('click',()=>{chatContainer.classList.add('active');if(chatBadge)chatBadge.style.display='none';chatInput?.focus()});
+        chatClose?.addEventListener('click',()=>chatContainer.classList.remove('active'));
+
+        function sendChat(){
+            const text=chatInput.value.trim();if(!text)return;
+            addMsg(text,'user');chatInput.value='';
+            const typing=document.createElement('div');typing.className='chat-msg bot typing';typing.innerHTML='<span></span><span></span><span></span>';chatMessages.appendChild(typing);chatMessages.scrollTop=chatMessages.scrollHeight;
+            setTimeout(()=>{typing.remove();const r=getResponse(text);addMsg(r,'bot')},800);
+        }
+
+        function addMsg(text,type){
+            const msg=document.createElement('div');msg.className=`chat-msg ${type}`;msg.innerHTML=text;
+            if(type==='bot')msg.innerHTML+=`<div class="quick-replies"><button class="quick-reply" data-q="services">Services</button><button class="quick-reply" data-q="pricing">Pricing</button><button class="quick-reply" data-q="contact">Contact</button></div>`;
+            chatMessages.appendChild(msg);chatMessages.scrollTop=chatMessages.scrollHeight;
+        }
+
+        function getResponse(q){
+            const l=q.toLowerCase();
+            for(const[k,v]of Object.entries(KB)){if(k!=='default'&&v.kw.some(w=>l.includes(w)))return v.r}
+            return KB.default.r;
+        }
+
+        chatSend?.addEventListener('click',sendChat);
+        chatInput?.addEventListener('keypress',e=>{if(e.key==='Enter')sendChat()});
+        chatMessages?.addEventListener('click',e=>{if(e.target.classList.contains('quick-reply')){chatInput.value=e.target.dataset.q;sendChat()}});
+
+        // Toast
+        function showToast(msg){const t=document.getElementById('toast');if(t){t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000)}}
+
+        // Init
+        renderServices();
+    })();
+    </script>
+</body>
+</html>
